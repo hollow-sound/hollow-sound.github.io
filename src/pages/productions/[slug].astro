@@ -1,0 +1,128 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import { Calendar, MapPin, Briefcase, ArrowLeft } from "lucide-solid";
+import AudioPlayer from "../../components/AudioPlayer";
+
+export async function getStaticPaths() {
+  const productions = await getCollection("productions");
+  return productions.map(production => ({
+    params: { slug: production.slug },
+    props: { production },
+  }));
+}
+
+const { production } = Astro.props;
+const { Content } = await production.render();
+const formattedDate = production.data.date.toLocaleDateString("en-US", { 
+  year: "numeric", 
+  month: "long", 
+  day: "numeric" 
+});
+
+const getRoleBadgeLabel = (roleType: string) => {
+  if (roleType === "both") return ["Designer", "Engineer"];
+  if (roleType === "designer") return ["Designer"];
+  return ["Engineer"];
+};
+---
+
+<MainLayout 
+  title={`${production.data.title} | Hollow Sound`}
+  description={production.data.description}
+>
+  <article class="min-h-screen bg-base-100">
+    <div class="relative h-[500px] overflow-hidden">
+      <img 
+        src={production.data.playbill} 
+        alt={production.data.title}
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-base-100 via-base-200/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-8">
+        <div class="container mx-auto max-w-6xl">
+          <a href="/productions" class="inline-flex items-center gap-2 px-4 py-2 bg-base-200/80 backdrop-blur-sm hover:bg-base-300 text-base-content rounded-lg transition-all duration-200 mb-6 font-medium border border-base-300">
+            <ArrowLeft size={20} />
+            Back to Productions
+          </a>
+          <div class="flex items-center gap-4 mb-4">
+            {getRoleBadgeLabel(production.data.roleType).map((label: string) => (
+              <span class={`px-4 py-2 text-sm font-semibold rounded-full border backdrop-blur-sm ${
+                label === "Designer" 
+                  ? "bg-primary/20 text-primary border-primary/30" 
+                  : "bg-accent/20 text-accent border-accent/30"
+              }`}>
+                {label}
+              </span>
+            ))}
+          </div>
+          <h1 class="text-5xl md:text-6xl font-bold text-base-content">{production.data.title}</h1>
+        </div>
+      </div>
+    </div>
+    
+    <section class="py-16 px-6 lg:px-8">
+      <div class="container mx-auto max-w-6xl">
+        <div class="bg-base-200 border border-base-300 rounded-2xl p-8 mb-12 shadow-xl">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div class="flex items-center gap-4 justify-center md:justify-start">
+              <div class="p-3 bg-primary/10 rounded-lg">
+                <MapPin size={24} class="text-primary" />
+              </div>
+              <div>
+                <p class="text-sm text-base-content/60 mb-1">Venue</p>
+                <p class="font-semibold text-base-content">{production.data.venue}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 justify-center md:justify-start">
+              <div class="p-3 bg-primary/10 rounded-lg">
+                <Briefcase size={24} class="text-primary" />
+              </div>
+              <div>
+                <p class="text-sm text-base-content/60 mb-1">Role</p>
+                <p class="font-semibold text-base-content">{production.data.role}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 justify-center md:justify-start">
+              <div class="p-3 bg-primary/10 rounded-lg">
+                <Calendar size={24} class="text-primary" />
+              </div>
+              <div>
+                <p class="text-sm text-base-content/60 mb-1">Date</p>
+                <p class="font-semibold text-base-content">{formattedDate}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {production.data.tags && production.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-3 mb-12 justify-center">
+            {production.data.tags.map(tag => (
+              <span class="px-4 py-2 bg-primary/10 text-primary rounded-full border border-primary/20 font-medium">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+        
+        <div class="prose-content mb-12">
+          <Content />
+        </div>
+        
+        {production.data.audioSamples && production.data.audioSamples.length > 0 && (
+          <div class="mb-12 p-8 bg-base-200 border border-base-300 rounded-2xl">
+            <AudioPlayer samples={production.data.audioSamples} client:load />
+          </div>
+        )}
+        
+        {production.data.credits && (
+          <div class="p-8 bg-base-200 border border-base-300 rounded-2xl">
+            <h3 class="text-2xl font-bold mb-4 text-base-content">Credits</h3>
+            <p class="text-base-content/80 text-lg">{production.data.credits}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  </article>
+</MainLayout>
+

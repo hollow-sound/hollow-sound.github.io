@@ -1,0 +1,118 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import Biography from "../components/Biography.astro";
+import { getCollection } from "astro:content";
+import ProductionCard from "../components/ProductionCard";
+
+const productions = await getCollection("productions");
+const featuredProductions = productions
+  .filter(prod => prod.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const productionData = featuredProductions.map(prod => ({
+  title: prod.data.title,
+  venue: prod.data.venue,
+  role: prod.data.role,
+  roleType: prod.data.roleType,
+  date: prod.data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+  description: prod.data.description,
+  playbill: prod.data.playbill,
+  slug: prod.slug,
+  tags: prod.data.tags,
+}));
+---
+
+<MainLayout title="Hollow Sound | Thess Holloway - Theatrical Sound Designer">
+  <Hero />
+ 
+  <Biography />
+  
+  <section class="relative py-24 px-6 lg:px-8 bg-base-200 overflow-hidden">
+    {/* Decorative gradient blobs */}
+    <div class="absolute top-1/4 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="container mx-auto max-w-7xl relative z-10">
+      <div class="mb-16 text-center">
+        <h2 class="text-4xl lg:text-5xl font-bold text-base-content mb-4">Featured Productions</h2>
+        <p class="text-lg text-base-content/70 max-w-2xl mx-auto">
+          Explore my favorite theatrical sound design and engineering work
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {productionData.map(production => (
+          <ProductionCard {...production} client:load />
+        ))}
+      </div>
+      
+      {/* View all button with enhanced styling */}
+      <div class="mt-16 text-center">
+        <a 
+          href="/productions" 
+          class="group inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-content font-semibold rounded-lg transition-all duration-200 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-105"
+        >
+          View Full Portfolio
+          <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <section class="relative py-32 px-6 lg:px-8 bg-gradient-to-b from-base-100 to-base-200 overflow-hidden">
+    {/* Decorative elements */}
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/3 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-accent/3 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="container mx-auto max-w-4xl text-center relative z-10">
+      {/* Icon or visual element */}
+      <div class="mb-6 flex justify-center">
+        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center border-2 border-primary/20">
+          <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-base-content">
+        Let's Create Something <span class="text-primary">Amazing</span>
+      </h2>
+      <p class="text-lg lg:text-xl text-base-content/70 mb-10 leading-relaxed max-w-2xl mx-auto">
+        Whether you need a sound designer, engineer, or both for your next production, 
+        I'm here to bring your theatrical vision to life through immersive audio experiences.
+      </p>
+      
+      {/* Stats or quick info */}
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12 max-w-2xl mx-auto">
+        <div class="bg-base-100 border border-base-300 rounded-lg p-4">
+          <div class="text-3xl font-bold text-primary mb-1">100+</div>
+          <div class="text-sm text-base-content/60 uppercase tracking-wider">Productions</div>
+        </div>
+        <div class="bg-base-100 border border-base-300 rounded-lg p-4">
+          <div class="text-3xl font-bold text-primary mb-1">4+</div>
+          <div class="text-sm text-base-content/60 uppercase tracking-wider">Years</div>
+        </div>
+        <div class="bg-base-100 border border-base-300 rounded-lg p-4 col-span-2 md:col-span-1">
+          <div class="text-3xl font-bold text-primary mb-1">∞</div>
+          <div class="text-sm text-base-content/60 uppercase tracking-wider">Creativity</div>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/contact" 
+          class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-content font-semibold rounded-lg transition-all duration-200 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-105"
+        >
+          Get in Touch
+          <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

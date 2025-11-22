@@ -1,0 +1,41 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import ProductionsGrid from "../components/ProductionsGrid";
+
+const productions = await getCollection("productions");
+const productionData = productions
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map(prod => ({
+    title: prod.data.title,
+    venue: prod.data.venue,
+    role: prod.data.role,
+    roleType: prod.data.roleType,
+    date: prod.data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+    description: prod.data.description,
+    playbill: prod.data.playbill,
+    slug: prod.slug,
+    tags: prod.data.tags,
+  }));
+---
+
+<MainLayout title="Productions | Hollow Sound">
+  <section class="relative py-24 px-6 lg:px-8 bg-base-100 min-h-screen">
+    <!-- Decorative background elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 left-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="relative container mx-auto max-w-7xl">
+      <div class="mb-16">
+         <h1 class="text-5xl lg:text-6xl font-bold text-base-content mb-4">Productions</h1>
+        <p class="text-xl text-base-content/70 max-w-2xl">
+          A showcase of theatrical sound design and engineering work spanning diverse genres and venues
+        </p>
+      </div>
+      
+      <ProductionsGrid productions={productionData} client:load />
+    </div>
+  </section>
+</MainLayout>

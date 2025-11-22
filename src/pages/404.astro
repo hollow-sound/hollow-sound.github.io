@@ -1,0 +1,67 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { TbMoodSad, TbHome, TbFileMusic, TbMail, TbArrowLeft, TbArrowRight } from "solid-icons/tb";
+---
+
+<MainLayout title="404 - Page Not Found | Hollow Sound">
+   <section class="relative min-h-[calc(100vh-200px)] flex items-center justify-center px-6 lg:px-8 bg-gradient-to-b from-base-100 to-base-200 overflow-hidden">
+      {/* Decorative gradient blobs */}
+      <div class="absolute top-1/4 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+      
+      {/* Sound wave visualization effect (decorative) */}
+      <div class="absolute top-1/3 left-0 w-full h-24 opacity-5">
+        <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 100">
+          <path 
+            d="M0,50 Q150,20 300,50 T600,50 T900,50 T1200,50" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            fill="none" 
+            class="text-primary"
+          />
+          <path 
+            d="M0,50 Q150,30 300,50 T600,50 T900,50 T1200,50" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            fill="none" 
+            class="text-accent" 
+            opacity="0.5"
+          />
+        </svg>
+      </div>
+      
+      <div class="container mx-auto max-w-4xl text-center relative z-10 py-24">
+        
+        {/* 404 Text */}
+        <div class="mb-8">
+          <h1 class="text-8xl lg:text-9xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent uppercase">
+            404
+          </h1>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-base-content uppercase">
+            Lost in the <span class="text-primary">Sound</span>
+          </h2>
+          <p class="text-lg lg:text-xl text-base-content/70 max-w-2xl mx-auto leading-relaxed">
+            Looks like this page wandered off stage. The content you're looking for doesn't exist or may have been moved.
+          </p>
+        </div>
+                
+        {/* Action buttons */}
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button 
+            onclick="history.back()"
+            class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-base-200 hover:bg-base-300 text-base-content font-semibold rounded-lg transition-all duration-200 border border-base-300"
+          >
+            <TbArrowLeft size={20} class="transition-transform duration-200 group-hover:-translate-x-1" />
+            Go Back
+          </button>
+          <a 
+            href="/" 
+            class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-content font-semibold rounded-lg transition-all duration-200 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-105"
+          >
+            Return Home
+            <TbArrowRight size={20} class="transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+    </section>
+</MainLayout>

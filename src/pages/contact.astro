@@ -1,0 +1,33 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ContactForm from "../components/ContactForm";
+import SocialLinks from "../components/SocialLinks";
+import { getEntry } from "astro:content";
+
+const contactPage = await getEntry("pages", "contact");
+const { Content } = contactPage ? await contactPage.render() : { Content: null };
+const socialLinks = contactPage?.data.socialLinks || [];
+---
+
+<MainLayout 
+  title="Contact | Hollow Sound"
+  description="Get in touch with Thess Holloway for theatrical sound design services"
+>
+  <article class="py-24 px-4 bg-steel-900 min-h-screen">
+    <div class="container mx-auto max-w-4xl">
+      <h1 class="text-5xl md:text-6xl font-bold mb-8 text-center text-steel-100">Contact</h1>
+      
+      {Content && (
+        <div class="prose-content text-center mb-12 text-steel-300">
+          <Content />
+        </div>
+      )}
+      
+      <ContactForm client:load />
+      
+      {socialLinks.length > 0 && (
+        <SocialLinks links={socialLinks} client:load />
+      )}
+    </div>
+  </article>
+</MainLayout>

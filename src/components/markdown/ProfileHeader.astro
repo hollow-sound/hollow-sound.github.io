@@ -1,0 +1,25 @@
+---
+interface Props {
+  image: string;
+}
+
+const { image } = Astro.props;
+---
+
+<div class="not-prose mb-12">
+  <div class="grid md:grid-cols-2 gap-8 items-start">
+    <div class="aspect-square rounded-lg overflow-hidden bg-base-300 shadow-xl flex items-center justify-center">
+      <img
+        src={image}
+        alt="Profile"
+        class="w-full h-full object-contain"
+      />
+    </div>
+
+    <div class="space-y-6">
+      <div class="prose prose-lg">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>

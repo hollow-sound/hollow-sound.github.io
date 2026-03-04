@@ -4,5 +4,11 @@
     "slug": "pages",
     "path": "src/content/pages",
     "children": []
+  },
+  {
+    "title": "Productions",
+    "slug": "productions",
+    "path": "src/content/productions",
+    "children": []
   }
 ]

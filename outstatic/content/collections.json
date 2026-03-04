@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "title": "Pages",
+    "slug": "pages",
+    "path": "src/content/pages",
+    "children": []
+  }
+]
